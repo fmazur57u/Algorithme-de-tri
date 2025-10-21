@@ -66,3 +66,50 @@ def insetion_sort(list_to_sort: List[int]) -> List[int]:
 print(insetion_sort([5, 3, 8, 6, 2]))  # mélange
 print(insetion_sort([1, 2, 3, 5, 4]))  # presque trié
 print(insetion_sort([3, 1, 2, 2, 5, 2]))
+
+
+# Examen 4 : Tri par Fusion (Merge Sort)
+def fusionner(left: List[int], right: List[int]) -> List[int]:
+    i, j = 0, 0
+    resultats = []
+    while i < len(left) and j < len(right):
+        if left[i] < right[j]:
+            resultats.append(left[i])
+            i += 1
+        else:
+            resultats.append(right[j])
+            j += 1
+    resultats.extend(left[i:])
+    resultats.extend(right[j:])
+    return resultats
+
+
+def merge_sort(list_to_sort: List[int]) -> List[int]:
+    if len(list_to_sort) <= 1:
+        return list_to_sort
+    part1 = list_to_sort[: len(list_to_sort) // 2]
+    part2 = list_to_sort[len(list_to_sort) // 2 :]
+    left = merge_sort(part1)
+    right = merge_sort(part2)
+    return fusionner(left, right)
+
+
+print("=== Merge Sort ===")
+# Liste mélangée
+liste_melangee = [8, 3, 5, 2, 9, 1]
+print("Avant  : ", liste_melangee)
+print("Après  : ", merge_sort(liste_melangee))
+
+# Liste très courte
+liste_courte = [2]
+print("Avant  : ", liste_courte)
+print("Après  : ", merge_sort(liste_courte))
+
+liste_2_elements = [9, 1]
+print("Avant  : ", liste_2_elements)
+print("Après  : ", merge_sort(liste_2_elements))
+
+# Avec doublons
+liste_doublons = [2, 5, 5, 1, 2]
+print("Avant  : ", liste_doublons)
+print("Après  : ", merge_sort(liste_doublons))
